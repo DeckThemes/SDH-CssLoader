@@ -4,10 +4,24 @@ import os
 import aiohttp
 import asyncio
 from typing import List
-from css_utils import Result, Log, store_read, get_theme_path
+from css_utils import Result, Log, store_read, get_theme_path, get_steam_path
 from css_browserhook import BrowserTabHook as CssTab, inject, remove
 
 CLASS_MAPPINGS = {}
+
+def get_installed_classes() -> set:
+    classes = set()
+    css_path = os.path.join(get_steam_path(), "steamui", "css")
+
+    try:
+        for name in os.listdir(css_path):
+            if name.endswith(".css"):
+                with open(os.path.join(css_path, name), "r", encoding="utf-8", errors="replace") as fp:
+                    classes.update(re.findall(r"\.([_a-zA-Z][_a-zA-Z0-9-]*)", fp.read()))
+    except Exception as e:
+        Log(f"Failed to read the css classes of the installed Steam client: {str(e)}")
+
+    return classes
 
 def initialize_class_mappings():
     css_translations_path = os.path.join(get_theme_path(), "css_translations.json")
@@ -26,10 +40,14 @@ def initialize_class_mappings():
     CLASS_MAPPINGS.clear()
 
     # Data is in the format of { "uid": ["ver1", "ver2", "ver3"]}
+    # Prefer the version the installed Steam client uses. It is not always the latest one
+    installed_classes = get_installed_classes()
+
     for uid in data:
-        latest_value = data[uid][-1]
-        for y in data[uid][:-1]:
-            CLASS_MAPPINGS[y] = latest_value
+        value = next((x for x in reversed(data[uid]) if x in installed_classes), data[uid][-1])
+        for y in data[uid]:
+            if y != value:
+                CLASS_MAPPINGS[y] = value
 
     Log(f"Loaded {len(CLASS_MAPPINGS)} css translations from local file")
 
@@ -150,8 +168,8 @@ DEFAULT_MAPPINGS = {
     "desktoppopup": ["OverlayBrowser_Browser", "SP Overlay:.*", "notificationtoasts_.*", "SteamBrowser_Find", "OverlayTab\\d+_Find", "!ModalDialogPopup", "!FullModalOverlay"],
     "desktopoverlay": ["desktoppopup"],
     "desktopcontextmenu": [".*Menu", ".*Supernav"],
-    "bigpicture": ["~Valve Steam Gamepad/default~", "~Valve%20Steam%20Gamepad~"],
-    "bigpictureoverlay": ["QuickAccess", "MainMenu"],
+    "bigpicture": ["~Valve Steam Gamepad/default~", "~Valve%20Steam%20Gamepad~", "SteamVR"],
+    "bigpictureoverlay": ["QuickAccess", "MainMenu", "SteamVR - valve\\.steam\\.gamepadui.*"],
     "store": ["~https://store.steampowered.com~", "~https://steamcommunity.com~"],
 
     # Legacy
