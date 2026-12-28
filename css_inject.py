@@ -150,8 +150,8 @@ DEFAULT_MAPPINGS = {
     "desktoppopup": ["OverlayBrowser_Browser", "SP Overlay:.*", "notificationtoasts_.*", "SteamBrowser_Find", "OverlayTab\\d+_Find", "!ModalDialogPopup", "!FullModalOverlay"],
     "desktopoverlay": ["desktoppopup"],
     "desktopcontextmenu": [".*Menu", ".*Supernav"],
-    "bigpicture": ["~Valve Steam Gamepad/default~", "~Valve%20Steam%20Gamepad~"],
-    "bigpictureoverlay": ["QuickAccess", "MainMenu"],
+    "bigpicture": ["~Valve Steam Gamepad/default~", "~Valve%20Steam%20Gamepad~", "SteamVR"],
+    "bigpictureoverlay": ["QuickAccess", "MainMenu", "SteamVR - valve\\.steam\\.gamepadui.*"],
     "store": ["~https://store.steampowered.com~", "~https://steamcommunity.com~"],
 
     # Legacy
