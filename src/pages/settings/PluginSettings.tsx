@@ -13,6 +13,7 @@ import {
 } from "../../backend/pythonMethods/pluginSettingsMethods";
 import { booleanStoreWrite, stringStoreWrite } from "../../backend/pythonMethods/storeUtils";
 import { disableUnminifyMode, enableUnminifyMode } from "../../deckyPatches/UnminifyMode";
+import { t } from "../../i18n";
 
 export function PluginSettings() {
   const { navPatchInstance, unminifyModeOn, setGlobalState } = useCssLoaderState();
@@ -76,21 +77,21 @@ export function PluginSettings() {
       <Focusable>
         <DropdownItem
           rgOptions={[
-            { data: "-1", label: "Auto-Detect" },
-            { data: "0", label: "Force Stable" },
-            { data: "1", label: "Force Beta" },
+            { data: "-1", label: t("settings.branch.auto") },
+            { data: "0", label: t("settings.branch.stable") },
+            { data: "1", label: t("settings.branch.beta") },
           ]}
           selectedOption={betaTranslationsOn}
-          label="SteamOS Branch"
-          description="Choose the version of SteamOS you are on. This allows us to provide the correct translations for your system."
+          label={t("settings.branch.label")}
+          description={t("settings.branch.desc")}
           onChange={(data) => setBetaTranslations(data.data)}
         />
       </Focusable>
       <Focusable>
         <ToggleField
           checked={serverOn}
-          label="Enable Standalone Backend"
-          description="Enables support for CSS Loader Desktop on Linux"
+          label={t("settings.server.label")}
+          description={t("settings.server.desc")}
           onChange={(value) => {
             setServer(value);
           }}
@@ -99,24 +100,24 @@ export function PluginSettings() {
       <Focusable>
         <ToggleField
           checked={navPatchEnabled}
-          label="Enable Nav Patch"
-          description="Fixes issues with themes that attempt to hide elements of the UI"
+          label={t("settings.navPatch.label")}
+          description={t("settings.navPatch.desc")}
           onChange={(value) => setNavPatch(value, true)}
         />
       </Focusable>
       <Focusable>
         <ToggleField
           checked={watchOn}
-          label="Live CSS Editing"
-          description="Watches ~/homebrew/themes for any changes and automatically re-injects CSS"
+          label={t("settings.watch.label")}
+          description={t("settings.watch.desc")}
           onChange={setWatch}
         />
       </Focusable>
       <Focusable>
         <ToggleField
           checked={unminifyModeOn}
-          label="Unminify Mode"
-          description="Adds unminified classnames to devtools view, resets on steam client restart"
+          label={t("settings.unminify.label")}
+          description={t("settings.unminify.desc")}
           onChange={setUnminify}
         />
       </Focusable>

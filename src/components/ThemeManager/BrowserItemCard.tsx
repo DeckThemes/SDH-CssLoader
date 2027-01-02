@@ -6,6 +6,7 @@ import { AiOutlineDownload } from "react-icons/ai";
 import { PartialCSSThemeInfo, ThemeQueryRequest } from "../../apiTypes";
 import { FaBullseye, FaDownload, FaStar } from "react-icons/fa";
 import { shortenNumber } from "../../logic/numbers";
+import { t } from "../../i18n";
 
 const cardWidth = {
   5: 152,
@@ -103,9 +104,14 @@ export const VariableSizeCard: FC<{
           <div className="CSSLoader_ThemeCard_MainInfoContainer">
             <span className="CSSLoader_ThemeCard_Title">{e.displayName}</span>
             <span className="CSSLoader_ThemeCard_SubTitle">
-              {e.version} - Last Updated {new Date(e.updated).toLocaleDateString()}
+              {t("browser.versionUpdated", {
+                version: e.version,
+                date: new Date(e.updated).toLocaleDateString(),
+              })}
             </span>
-            <span className="CSSLoader_ThemeCard_SubTitle">By {e.specifiedAuthor}</span>
+            <span className="CSSLoader_ThemeCard_SubTitle">
+              {t("browser.byAuthor", { author: e.specifiedAuthor })}
+            </span>
           </div>
         </Focusable>
       </div>

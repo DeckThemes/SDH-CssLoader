@@ -5,6 +5,7 @@ import { OptionalDepsModalRoot } from "../../components";
 import { showModal } from "decky-frontend-lib";
 import { enableNavPatch } from "../../deckyPatches/NavPatch";
 import { NavPatchInfoModalRoot } from "../../deckyPatches/NavPatchInfoModal";
+import { t } from "../../i18n";
 
 // rerender and setCollapsed only apply to the QAM list version of the ThemeToggle, not the one in the fullscreen 'Your Themes' modal
 export async function toggleTheme(
@@ -32,28 +33,24 @@ export async function toggleTheme(
   if (data.dependencies.length > 0) {
     if (enabled) {
       python.toast(
-        `${data.display_name} enabled other themes`,
-        // This lists out the themes by name, but often overflowed off screen
-        // @ts-ignore
-        // `${new Intl.ListFormat().format(data.dependencies)} ${
-        //   data.dependencies.length > 1 ? "are" : "is"
-        // } required for this theme`
-        // This just gives the number of themes
-        `${
-          data.dependencies.length === 1
-            ? `1 other theme is required by ${data.display_name}`
-            : `${data.dependencies.length} other themes are required by ${data.display_name}`
-        }`
+        t("toast.depsEnabledTitle", { name: data.display_name }),
+        data.dependencies.length === 1
+          ? t("toast.depsEnabledSingle", { name: data.display_name })
+          : t("toast.depsEnabledPlural", {
+              count: data.dependencies.length,
+              name: data.display_name,
+            })
       );
     }
     if (!enabled && !data.flags.includes(Flags.dontDisableDeps)) {
       python.toast(
-        `${data.display_name} disabled other themes`,
-        `${
-          data.dependencies.length === 1
-            ? `1 theme was originally enabled by ${data.display_name}`
-            : `${data.dependencies.length} themes were originally enabled by ${data.display_name}`
-        }`
+        t("toast.depsDisabledTitle", { name: data.display_name }),
+        data.dependencies.length === 1
+          ? t("toast.depsDisabledSingle", { name: data.display_name })
+          : t("toast.depsDisabledPlural", {
+              count: data.dependencies.length,
+              name: data.display_name,
+            })
       );
     }
   }

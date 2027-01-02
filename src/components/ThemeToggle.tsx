@@ -10,6 +10,7 @@ import { useRerender } from "../hooks";
 import { ThemeSettingsModalRoot } from "./Modals/ThemeSettingsModal";
 import { installTheme } from "../api";
 import { toggleTheme } from "../backend/backendHelpers/toggleTheme";
+import { t } from "../i18n";
 
 export const ThemeToggle: VFC<{
   data: Theme;
@@ -39,7 +40,7 @@ export const ThemeToggle: VFC<{
   // I extracted these here as doing conditional props inline sucks
   const modalButtonProps = showModalButtonPrompt
     ? {
-        onOptionsActionDescription: "Expand Settings",
+        onOptionsActionDescription: t("theme.expandSettings"),
         onOptionsButton: () => {
           showModal(
             // @ts-ignore
@@ -60,7 +61,7 @@ export const ThemeToggle: VFC<{
               updateStatuses.map((e) => (e[0] === data.id ? [data.id, "installed", false] : e))
             );
           },
-          onSecondaryActionDescription: "Update Theme",
+          onSecondaryActionDescription: t("theme.updateTheme"),
         }
       : {};
 
@@ -71,7 +72,7 @@ export const ThemeToggle: VFC<{
           <PanelSectionRow>
             <Focusable
               style={{ width: "100%", padding: 0, margin: 0, position: "relative" }}
-              onOKActionDescription="Toggle Theme"
+              onOKActionDescription={t("theme.toggleTheme")}
               {...modalButtonProps}
               {...updateButtonProps}
             >
@@ -98,10 +99,10 @@ export const ThemeToggle: VFC<{
                 label={data.display_name}
                 description={
                   isPreset
-                    ? `Preset`
-                    : `${updateStatus === "outdated" ? "Update Available" : data.version} | ${
-                        data.author
-                      }`
+                    ? t("theme.preset")
+                    : `${
+                        updateStatus === "outdated" ? t("theme.updateAvailable") : data.version
+                      } | ${data.author}`
                 }
                 onChange={async (switchValue: boolean) => {
                   toggleTheme(data, switchValue, rerender, setCollapsed);

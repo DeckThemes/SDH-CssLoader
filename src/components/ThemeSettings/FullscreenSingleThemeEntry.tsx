@@ -7,6 +7,7 @@ import { toggleTheme } from "../../backend/backendHelpers/toggleTheme";
 import { ThemeSettingsModalRoot } from "../Modals/ThemeSettingsModal";
 import { FaEye, FaEyeSlash, FaTrash } from "react-icons/fa";
 import { BsGearFill } from "react-icons/bs";
+import { t } from "../../i18n";
 
 export function FullscreenSingleThemeEntry({
   data: e,
@@ -33,7 +34,7 @@ export function FullscreenSingleThemeEntry({
   // I extracted these here as doing conditional props inline sucks
   const modalButtonProps = showModalButtonPrompt
     ? {
-        onOptionsActionDescription: "Expand Settings",
+        onOptionsActionDescription: t("theme.expandSettings"),
         onOptionsButton: () => {
           showModal(<ThemeSettingsModalRoot selectedTheme={e.id} />);
         },
@@ -46,7 +47,7 @@ export function FullscreenSingleThemeEntry({
           onSecondaryButton: () => {
             handleUpdate(e);
           },
-          onSecondaryActionDescription: "Update Theme",
+          onSecondaryActionDescription: t("theme.updateTheme"),
         }
       : {};
 

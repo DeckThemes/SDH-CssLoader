@@ -1,6 +1,7 @@
 import { ModalRoot } from "decky-frontend-lib";
 import { DepsOptionSelector } from "./DepsOptionSelector";
 import { Theme } from "../ThemeTypes";
+import { t } from "../i18n";
 export function OptionalDepsModalRoot({
   themeData,
   closeModal,
@@ -33,16 +34,17 @@ export function OptionalDepsModal({
           whiteSpace: "nowrap",
         }}
       >
-        Enable dependencies for {themeData.name}?
+        {t("modal.optionalDeps.title", { name: themeData.name })}
       </h1>
       <span style={{ marginBottom: "10px" }}>
-        {themeData.name} enables optional themes to enhance this theme. Disabling these may break
-        the theme, or make the theme look completely different. Specific optional themes can be
-        configured and or enabled/disabled anytime via the Quick Access Menu.
+        {t("modal.optionalDeps.description1", { name: themeData.name })}
       </span>
       <span style={{ marginBottom: "10px" }}>
-        <b>Enable without configuration</b> will enable optional themes but not overwrite their
-        configuration, and <b>Enable only this theme</b> will not enable any optional themes.
+        {t("modal.optionalDeps.desc2Before")}
+        <b>{t("modal.optionalDeps.enableWithoutConfig")}</b>
+        {t("modal.optionalDeps.desc2Middle")}
+        <b>{t("modal.optionalDeps.enableOnlyThis")}</b>
+        {t("modal.optionalDeps.desc2After")}
       </span>
 
       <DepsOptionSelector themeName={themeData.name} closeModal={closeModal} />

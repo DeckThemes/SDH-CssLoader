@@ -12,6 +12,7 @@ import {
   installTheme,
 } from "../../../api";
 import { useState, useEffect } from "react";
+import { t } from "../../../i18n";
 
 export function ThemeSettingsModalButtons({
   themeData,
@@ -49,7 +50,7 @@ export function ThemeSettingsModalButtons({
         });
       }
     } else {
-      python.toast("Not Logged In!", "You can only star themes if logged in.");
+      python.toast(t("toast.notLoggedInTitle"), t("toast.notLoggedInStarBody"));
     }
   }
 
@@ -90,7 +91,7 @@ export function ThemeSettingsModalButtons({
             }}
           >
             <FaDownload className="CSSLoader_ThemeSettingsModal_IconTranslate" />
-            <span className="CSSLoader_ThemeSettingsModal_UpdateText">Update</span>
+            <span className="CSSLoader_ThemeSettingsModal_UpdateText">{t("common.update")}</span>
           </DialogButton>
         )}
         <DialogButton

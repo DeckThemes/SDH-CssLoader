@@ -1,6 +1,7 @@
 import { replacePatch } from "decky-frontend-lib";
 import { NavController } from "./NavControllerFinder";
 import { globalState, toast, storeWrite } from "../python";
+import { t } from "../i18n";
 
 export function enableNavPatch(shouldToast: boolean = false) {
   const setGlobalState = globalState!.setGlobalState.bind(globalState);
@@ -25,7 +26,7 @@ export function enableNavPatch(shouldToast: boolean = false) {
     }
   );
   setGlobalState("navPatchInstance", patch);
-  shouldToast && toast("CSS Loader", "Nav Patch Enabled");
+  shouldToast && toast("CSS Loader", t("toast.navPatchEnabled"));
   return;
 }
 
@@ -37,7 +38,7 @@ export function disableNavPatch(shouldToast: boolean = false) {
   if (!navPatchInstance) return;
   navPatchInstance.unpatch();
   setGlobalState("navPatchInstance", undefined);
-  shouldToast && toast("CSS Loader", "Nav Patch Disabled");
+  shouldToast && toast("CSS Loader", t("toast.navPatchDisabled"));
   return;
 }
 

@@ -5,6 +5,7 @@ import { BrowserSearchFields, LoadMoreButton, VariableSizeCard } from "../../com
 import { useEffect, useRef, useState } from "react";
 import { isEqual } from "lodash";
 import { getThemes } from "../../api";
+import { t } from "../../i18n";
 
 export function StarredThemesPage() {
   const {
@@ -49,8 +50,8 @@ export function StarredThemesPage() {
             height: "80%",
           }}
         >
-          <span style={{ fontSize: "1.5em", fontWeight: "bold" }}>You Are Not Logged In!</span>
-          <span>Link your deck to your deckthemes.com account to sync Starred Themes</span>
+          <span style={{ fontSize: "1.5em", fontWeight: "bold" }}>{t("auth.notLoggedIn")}</span>
+          <span>{t("auth.linkAccountDesc")}</span>
         </div>
       </>
     );

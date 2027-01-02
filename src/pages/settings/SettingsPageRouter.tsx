@@ -8,6 +8,7 @@ import { Credits } from "./Credits";
 import { AiFillGithub, AiFillHeart } from "react-icons/ai";
 import { DonatePage } from "./DonatePage";
 import { FaFolder, FaGithub, FaHeart } from "react-icons/fa";
+import { t } from "../../i18n";
 
 export function SettingsPageRouter() {
   return (
@@ -65,34 +66,34 @@ export function SettingsPageRouter() {
       <SidebarNavigation
         pages={[
           {
-            title: "Themes",
+            title: t("settings.tabs.themes"),
             icon: <RiPaintFill />,
             route: "/cssloader/settings/themes",
             content: <ThemeSettings />,
           },
           {
-            title: "Profiles",
+            title: t("settings.tabs.profiles"),
             icon: <FaFolder />,
             route: "/cssloader/settings/profiles",
 
             content: <PresetSettings />,
           },
           {
-            title: "Settings",
+            title: t("settings.tabs.settings"),
             icon: <BsGearFill />,
             route: "/cssloader/settings/plugin",
 
             content: <PluginSettings />,
           },
           {
-            title: "Donate",
+            title: t("settings.tabs.donate"),
             icon: <FaHeart />,
             route: "/cssloader/settings/donate",
 
             content: <DonatePage />,
           },
           {
-            title: "Credits",
+            title: t("settings.tabs.credits"),
             icon: <FaGithub />,
             route: "/cssloader/settings/credits",
 

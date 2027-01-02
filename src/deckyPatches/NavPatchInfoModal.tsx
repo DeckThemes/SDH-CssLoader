@@ -1,6 +1,7 @@
 import { DialogButton, Focusable, ConfirmModal } from "decky-frontend-lib";
 import { Theme } from "../ThemeTypes";
 import { setNavPatch } from "./NavPatch";
+import { t } from "../i18n";
 export function NavPatchInfoModalRoot({
   themeData,
   closeModal,
@@ -14,17 +15,15 @@ export function NavPatchInfoModalRoot({
   }
   return (
     <ConfirmModal
-      strTitle="Enable Nav Patch?"
+      strTitle={t("modal.navPatch.title")}
       onOK={onButtonClick}
-      strCancelButtonText="Don't Enable"
-      strOKButtonText="Enable (Recommended)"
+      strCancelButtonText={t("modal.navPatch.cancel")}
+      strOKButtonText={t("modal.navPatch.confirm")}
       onCancel={closeModal}
       onEscKeypress={closeModal}
     >
       <span style={{ marginBottom: "10px" }}>
-        {themeData.name} hides elements that can be selected using a controller. For this to work
-        correctly, CSS Loader needs to patch controller navigation. Not enabling this feature will
-        cause visually hidden elements to be able to be selected using a controller.
+        {t("modal.navPatch.description", { name: themeData.name })}
       </span>
     </ConfirmModal>
   );

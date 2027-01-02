@@ -4,6 +4,7 @@ import { useCssLoaderState } from "../../state";
 import { AiOutlineDownload } from "react-icons/ai";
 import { FaTrash } from "react-icons/fa";
 import { installTheme } from "../../api";
+import { t } from "../../i18n";
 
 export function FullscreenProfileEntry({
   data: e,
@@ -65,7 +66,7 @@ export function FullscreenProfileEntry({
                 transform: "translate(0, -50%)",
               }}
             >
-              <i>Local Theme</i>
+              <i>{t("theme.localTheme")}</i>
             </span>
           )}
           <DialogButton

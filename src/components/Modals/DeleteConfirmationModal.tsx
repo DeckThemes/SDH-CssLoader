@@ -1,6 +1,7 @@
 import { CssLoaderContextProvider } from "../../state";
 import * as python from "../../python";
 import { ConfirmModal, ModalRoot } from "decky-frontend-lib";
+import { t } from "../../i18n";
 
 export function DeleteConfirmationModalRoot({
   themesToBeDeleted,
@@ -22,7 +23,7 @@ export function DeleteConfirmationModalRoot({
 
   return (
     <ConfirmModal
-      strTitle="Delete Themes"
+      strTitle={t("themeSettings.deleteThemes")}
       onCancel={closeModal}
       onEscKeypress={closeModal}
       onOK={deleteThemes}
@@ -38,8 +39,9 @@ export function DeleteConfirmationModalRoot({
 function DeleteConfirmationModal({ themesToBeDeleted }: { themesToBeDeleted: string[] }) {
   return (
     <div>
-      Are you sure you want to delete{" "}
-      {themesToBeDeleted.length === 1 ? `this theme` : `these ${themesToBeDeleted.length} themes`}?
+      {themesToBeDeleted.length === 1
+        ? t("modal.deleteConfirm.single")
+        : t("modal.deleteConfirm.plural", { count: themesToBeDeleted.length })}
     </div>
   );
 }

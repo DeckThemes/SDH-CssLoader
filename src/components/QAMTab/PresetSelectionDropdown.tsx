@@ -6,6 +6,7 @@ import { changePreset, getInstalledThemes } from "../../python";
 import { useCssLoaderState } from "../../state";
 import { Flags } from "../../ThemeTypes";
 import { CreatePresetModalRoot } from "../Modals/CreatePresetModal";
+import { t } from "../../i18n";
 
 export function PresetSelectionDropdown() {
   const { localThemeList, selectedPreset } = useCssLoaderState();
@@ -20,7 +21,7 @@ export function PresetSelectionDropdown() {
         <PanelSectionRow>
           <DropdownItem
             layout="below"
-            label="Selected Profile"
+            label={t("profile.selectedProfile")}
             selectedOption={
               localThemeList.filter((e) => e.enabled && e.flags.includes(Flags.isPreset)).length > 1
                 ? "Invalid State"
@@ -29,9 +30,9 @@ export function PresetSelectionDropdown() {
             rgOptions={[
               ...(localThemeList.filter((e) => e.enabled && e.flags.includes(Flags.isPreset))
                 .length > 1
-                ? [{ data: "Invalid State", label: "Invalid State" }]
+                ? [{ data: "Invalid State", label: t("profile.invalidState") }]
                 : []),
-              { data: "None", label: "None" },
+              { data: "None", label: t("profile.none") },
               ...presets.map((e) => ({ label: e.display_name, data: e.name })),
               // This is a jank way of only adding it if creatingNewProfile = false
               {
@@ -46,7 +47,7 @@ export function PresetSelectionDropdown() {
                     }}
                   >
                     <FiPlusCircle />
-                    <span>New Profile</span>
+                    <span>{t("profile.newProfile")}</span>
                   </div>
                 ),
               },
