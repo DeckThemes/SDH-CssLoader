@@ -391,6 +391,10 @@ function mapLanguage(lang: unknown): Locale {
 
 export function detectLanguage(): Locale {
   try {
+    const lm = typeof window !== "undefined" ? (window as any).LocalizationManager?.m_rgLocalesToUse?.[0] : undefined;
+    if (typeof lm === "string" && lm) return mapLanguage(lm);
+  } catch {}
+  try {
     const sc = typeof window !== "undefined" ? (window as any).SteamClient : undefined;
     const raw = sc?.Settings?.GetCurrentLanguage?.();
     if (typeof raw === "string") {
