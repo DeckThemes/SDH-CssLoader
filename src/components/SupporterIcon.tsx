@@ -1,5 +1,6 @@
 import { RiMedalFill } from "react-icons/ri";
 import { UserInfo } from "../apiTypes/CSSThemeTypes";
+import { t } from "../i18n";
 
 export function SupporterIcon({ author }: { author: UserInfo }) {
   const randId = Math.trunc(Math.random() * 69420);
@@ -39,7 +40,7 @@ export function SupporterIcon({ author }: { author: UserInfo }) {
               fill: `url(#medal-gradient-${randId})`,
             }}
           />
-          <span>{`Tier ${author?.premiumTier?.slice(-1)} Patreon Supporter`}</span>
+          <span>{t("supporter.patreonTier", { tier: author?.premiumTier?.slice(-1) })}</span>
         </div>
       )}
     </>

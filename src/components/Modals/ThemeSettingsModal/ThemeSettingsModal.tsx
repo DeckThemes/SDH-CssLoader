@@ -7,6 +7,7 @@ import { globalState } from "../../../python";
 import { ThemeSettingsModalButtons } from "./ThemeSettingsModalButtons";
 import { toggleTheme } from "../../../backend/backendHelpers/toggleTheme";
 import { ThemePatch } from "../../ThemePatch";
+import { t } from "../../../i18n";
 export function ThemeSettingsModalRoot({
   closeModal,
   selectedTheme,
@@ -147,7 +148,7 @@ function ThemeSettingsModal({
             )}
           </>
         ) : (
-          <span>No Theme Data</span>
+          <span>{t("modal.themeSettings.noData")}</span>
         )}
         <Focusable className="CSSLoader_ThemeSettingsModal_Footer">
           <DialogButton
@@ -156,7 +157,7 @@ function ThemeSettingsModal({
               closeModal();
             }}
           >
-            Close
+            {t("common.close")}
           </DialogButton>
           {themeData && <ThemeSettingsModalButtons themeData={themeData} closeModal={closeModal} />}
         </Focusable>

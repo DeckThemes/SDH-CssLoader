@@ -2,6 +2,7 @@ import { ConfirmModal, TextField } from "decky-frontend-lib";
 import { useState } from "react";
 import * as python from "../../python";
 import { CssLoaderContextProvider, useCssLoaderState } from "../../state";
+import { t } from "../../i18n";
 
 export function CreatePresetModalRoot({ closeModal }: { closeModal: any }) {
   return (
@@ -21,13 +22,13 @@ function CreatePresetModal({ closeModal }: { closeModal: () => void }) {
 
   return (
     <ConfirmModal
-      strTitle="Create Profile"
-      strDescription={`This profile will combine all ${enabledNumber} themes you currently have enabled. Enabling/disabling it will toggle them all at once.`}
-      strOKButtonText="Create"
+      strTitle={t("modal.createProfile.title")}
+      strDescription={t("modal.createProfile.description", { count: enabledNumber })}
+      strOKButtonText={t("common.create")}
       onCancel={closeModal}
       onOK={async () => {
         if (presetName.length === 0) {
-          python.toast("No Name!", "Please add a name to your profile.");
+          python.toast(t("toast.noProfileNameTitle"), t("toast.noProfileNameBody"));
           return;
         }
         // TODO: Potentially dont need 2 reloads here, not entirely sure
@@ -43,7 +44,7 @@ function CreatePresetModal({ closeModal }: { closeModal: () => void }) {
     >
       <div style={{ marginBottom: "20px" }} />
       <TextField
-        label="Profile Name"
+        label={t("modal.createProfile.nameLabel")}
         value={presetName}
         onChange={(e) => {
           setPresetName(e.target.value);

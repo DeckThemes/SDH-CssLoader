@@ -20,6 +20,7 @@ import { bulkThemeUpdateCheck } from "./logic/bulkThemeUpdateCheck";
 import { disableNavPatch, enableNavPatch } from "./deckyPatches/NavPatch";
 import { SettingsPageRouter } from "./pages/settings/SettingsPageRouter";
 import { disableUnminifyMode } from "./deckyPatches/UnminifyMode";
+import { t } from "./i18n";
 
 function Content() {
   const { localThemeList, setGlobalState } = useCssLoaderState();
@@ -57,7 +58,7 @@ function Content() {
   return (
     <>
       <MOTDDisplay />
-      <PanelSection title="Themes">
+      <PanelSection title={t("qam.themesTitle")}>
         {dummyFuncResult ? (
           <>
             <style>
@@ -89,16 +90,13 @@ function Content() {
           </>
         ) : (
           <PanelSectionRow>
-            <span>
-              CssLoader failed to initialize, try reloading, and if that doesn't work, try
-              restarting your deck.
-            </span>
+            <span>{t("qam.initFailed")}</span>
           </PanelSectionRow>
         )}
 
         <PanelSectionRow>
           <ButtonItem layout="below" onClick={() => reload()}>
-            Refresh
+            {t("common.refresh")}
           </ButtonItem>
         </PanelSectionRow>
       </PanelSection>

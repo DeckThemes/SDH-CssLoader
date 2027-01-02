@@ -20,6 +20,7 @@ import { AuthorViewModalRoot } from "../../components/Modals/AuthorViewModal";
 import { ExpandedViewStyles } from "../../components/Styles";
 import { shortenNumber } from "../../logic/numbers";
 import { FaRegStar, FaStar } from "react-icons/fa";
+import { t } from "../../i18n";
 
 export const ExpandedViewPage: VFC = () => {
   const {
@@ -74,7 +75,7 @@ export const ExpandedViewPage: VFC = () => {
         });
       }
     } else {
-      python.toast("Not Logged In!", "You can only star themes if logged in.");
+      python.toast(t("toast.notLoggedInTitle"), t("toast.notLoggedInStarBody"));
     }
   }
 
@@ -98,13 +99,13 @@ export const ExpandedViewPage: VFC = () => {
     let buttonText = "";
     switch (installStatus) {
       case "installed":
-        buttonText = "Reinstall";
+        buttonText = t("expanded.reinstall");
         break;
       case "outdated":
-        buttonText = "Update";
+        buttonText = t("common.update");
         break;
       default:
-        buttonText = "Install";
+        buttonText = t("expanded.install");
         break;
     }
     return buttonText;
@@ -165,7 +166,7 @@ export const ExpandedViewPage: VFC = () => {
           }}
         >
           <ImSpinner5 className="spinny" size={48} />
-          <span style={{ fontWeight: "bold", fontSize: "2.5em" }}>Loading</span>
+          <span style={{ fontWeight: "bold", fontSize: "2.5em" }}>{t("common.loading")}</span>
         </div>
       </>
     );
@@ -204,7 +205,7 @@ export const ExpandedViewPage: VFC = () => {
             focusable={false}
             className="flex blurry-valve-footer-offset"
             // onCancelButton doesn't work here
-            onCancelActionDescription="Back"
+            onCancelActionDescription={t("common.back")}
             onButtonDown={(evt: any) => {
               if (!evt?.detail?.button) return;
               if (evt.detail.button === 2) {
@@ -280,15 +281,20 @@ export const ExpandedViewPage: VFC = () => {
                   </div>
                   <div className="flex gap-1/4 gray-text font-sm">
                     <Focusable
-                      onOKActionDescription="View Profile"
+                      onOKActionDescription={t("expanded.viewProfile")}
                       focusClassName="gpfocuswithin"
                       onActivate={() => {
                         showModal(<AuthorViewModalRoot authorData={fullThemeData.author} />);
                       }}
                     >
-                      By <span className="blue-text">{fullThemeData.specifiedAuthor}</span>
+                      {t("expanded.byPrefix")}
+                      <span className="blue-text">{fullThemeData.specifiedAuthor}</span>
                     </Focusable>
-                    <span>Last Updated {new Date(fullThemeData.updated).toLocaleDateString()}</span>
+                    <span>
+                      {t("expanded.lastUpdated", {
+                        date: new Date(fullThemeData.updated).toLocaleDateString(),
+                      })}
+                    </span>
                   </div>
                 </div>
                 {/* Description */}
@@ -297,7 +303,7 @@ export const ExpandedViewPage: VFC = () => {
                   className="flex-col gap-1/4"
                   onActivate={() => {}}
                 >
-                  <span className="bold">Description</span>
+                  <span className="bold">{t("expanded.description")}</span>
                   <span className={fullThemeData?.description?.length > 400 ? "text-sm" : ""}>
                     {fullThemeData?.description || (
                       <i
@@ -305,18 +311,18 @@ export const ExpandedViewPage: VFC = () => {
                           color: "#666",
                         }}
                       >
-                        No description provided.
+                        {t("expanded.noDescription")}
                       </i>
                     )}
                   </span>
                 </Focusable>
                 {/* Targets */}
                 <Focusable className="flex-col gap-1/4">
-                  <span className="bold">Targets</span>
+                  <span className="bold">{t("expanded.targets")}</span>
                   <Focusable className="flex gap-1/4">
                     {fullThemeData.targets.map((e) => (
                       <DialogButton
-                        onOKActionDescription={`View Other "${e}" Themes`}
+                        onOKActionDescription={t("expanded.viewOtherTarget", { target: e })}
                         onClick={() => {
                           setGlobalState("themeSearchOpts", { ...themeSearchOpts, filters: e });
                           setGlobalState("currentTab", "ThemeBrowser");
@@ -340,8 +346,13 @@ export const ExpandedViewPage: VFC = () => {
                 {isStarred ? <FaStar /> : <FaRegStar />}
                 {/* Need to make the text size smaller or else it wraps */}
                 <span style={{ fontSize: fullThemeData.starCount >= 100 ? "0.75em" : "1em" }}>
-                  {shortenNumber(fullThemeData.starCount) ?? fullThemeData.starCount} Star
-                  {fullThemeData.starCount === 1 ? "" : "s"}
+                  {fullThemeData.starCount === 1
+                    ? t("expanded.starCount", {
+                        count: shortenNumber(fullThemeData.starCount) ?? fullThemeData.starCount,
+                      })
+                    : t("expanded.starsCount", {
+                        count: shortenNumber(fullThemeData.starCount) ?? fullThemeData.starCount,
+                      })}
                 </span>
               </div>
               <DialogButton
@@ -351,18 +362,31 @@ export const ExpandedViewPage: VFC = () => {
               >
                 <div className="flex items-center justify-center gap-1/4">
                   <span>
-                    {!apiFullToken ? "Log In to Star" : isStarred ? "Unstar Theme" : "Star Theme"}
+                    {!apiFullToken
+                      ? t("expanded.loginToStar")
+                      : isStarred
+                      ? t("expanded.unstarTheme")
+                      : t("expanded.starTheme")}
                   </span>
                 </div>
               </DialogButton>
             </div>
             <div className="flex flex-col gap-1/4 button-bg">
-              <span className="install-text">Install {fullThemeData.displayName}</span>
+              <span className="install-text">
+                {t("expanded.installTheme", { name: fullThemeData.displayName })}
+              </span>
               <span className="bold">
-                {shortenNumber(fullThemeData.download.downloadCount) ??
-                  fullThemeData.download.downloadCount}{" "}
-                Download
-                {fullThemeData.download.downloadCount === 1 ? "" : "s"}
+                {fullThemeData.download.downloadCount === 1
+                  ? t("expanded.downloadCount", {
+                      count:
+                        shortenNumber(fullThemeData.download.downloadCount) ??
+                        fullThemeData.download.downloadCount,
+                    })
+                  : t("expanded.downloadsCount", {
+                      count:
+                        shortenNumber(fullThemeData.download.downloadCount) ??
+                        fullThemeData.download.downloadCount,
+                    })}
               </span>
               <Focusable className="install-button-container">
                 <DialogButton
@@ -416,7 +440,7 @@ export const ExpandedViewPage: VFC = () => {
           background: "#0e141b",
         }}
       >
-        <span>Error fetching selected theme, please go back and retry.</span>
+        <span>{t("expanded.fetchError")}</span>
       </div>
     </>
   );

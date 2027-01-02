@@ -9,6 +9,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { SiKofi, SiPatreon } from "react-icons/si";
 import { server } from "../../python";
+import { t } from "../../i18n";
 
 export function DonatePage() {
   const [loaded, setLoaded] = useState<boolean>(false);
@@ -104,10 +105,7 @@ export function DonatePage() {
         }
         `}
       </style>
-      <p className="donation-spiel">
-        Donations help to cover the costs of hosting the store, as well as funding development for
-        CSS Loader and its related projects.
-      </p>
+      <p className="donation-spiel">{t("donate.spiel")}</p>
       <Focusable className="support-methods-container">
         <Focusable
           onActivate={() => Navigation.NavigateToExternalWeb("https://patreon.com/deckthemes")}
@@ -118,18 +116,18 @@ export function DonatePage() {
             <SiPatreon />
             <span className="method-title">Patreon</span>
           </div>
-          <span className="method-subtitle">Recurring Donation</span>
+          <span className="method-subtitle">{t("donate.recurring")}</span>
           <span className="link-header">patreon.com/deckthemes</span>
-          <span className="perks-header">Perks: </span>
+          <span className="perks-header">{t("donate.perks")} </span>
           <ul>
             <li>
               {/* Potentially could expand this to add it to deckthemes and audioloader */}
-              Your name in CSS Loader
+              {t("donate.perkName")}
             </li>
-            <li>Patreon badge on deckthemes.com</li>
+            <li>{t("donate.perkBadge")}</li>
             <li>
               {/* Could also impl. this on deck store to make it more meaningful */}
-              Colored name + VIP channel in the DeckThemes Discord
+              {t("donate.perkDiscord")}
             </li>
           </ul>
         </Focusable>
@@ -142,13 +140,13 @@ export function DonatePage() {
             <SiKofi />
             <span className="method-title">Ko-Fi</span>
           </div>
-          <span className="method-subtitle">One-time Donation</span>
+          <span className="method-subtitle">{t("donate.oneTime")}</span>
           <span className="link-header">ko-fi.com/suchmememanyskill</span>
         </Focusable>
       </Focusable>
       {loaded ? (
         <div className="CSSLoader_PanelSection_NoPadding_Parent supporter-list-container">
-          <PanelSection title="Patreon Supporters">
+          <PanelSection title={t("donate.supportersTitle")}>
             {formattedSupporters.map((e) => {
               return (
                 <Focusable onActivate={() => {}} focusWithinClassName="gpfocuswithin">

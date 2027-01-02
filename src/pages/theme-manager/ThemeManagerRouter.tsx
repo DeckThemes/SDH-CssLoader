@@ -6,6 +6,7 @@ import { StarredThemesPage } from "./StarredThemesPage";
 import { SubmissionsPage } from "./SubmissionBrowserPage";
 import { ThemeBrowserPage } from "./ThemeBrowserPage";
 import { ThemeBrowserCardStyles } from "../../components/Styles";
+import { t } from "../../i18n";
 export function ThemeManagerRouter() {
   const { apiMeData, currentTab, setGlobalState, browserCardSize } = useCssLoaderState();
   return (
@@ -24,21 +25,21 @@ export function ThemeManagerRouter() {
         }}
         tabs={[
           {
-            title: "All Themes",
+            title: t("manager.tabs.allThemes"),
             content: <ThemeBrowserPage />,
             id: "ThemeBrowser",
           },
           ...(!!apiMeData
             ? [
                 {
-                  title: "Starred Themes",
+                  title: t("manager.tabs.starredThemes"),
                   content: <StarredThemesPage />,
                   id: "StarredThemes",
                 },
                 ...(apiMeData.permissions.includes(Permissions.viewSubs)
                   ? [
                       {
-                        title: "Submissions",
+                        title: t("manager.tabs.submissions"),
                         content: <SubmissionsPage />,
                         id: "SubmissionsPage",
                       },
@@ -47,7 +48,7 @@ export function ThemeManagerRouter() {
               ]
             : []),
           {
-            title: "DeckThemes Account",
+            title: t("manager.tabs.account"),
             content: <LogInPage />,
             id: "LogInPage",
           },

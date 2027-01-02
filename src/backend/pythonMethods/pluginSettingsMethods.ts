@@ -1,6 +1,7 @@
 import { storeRead, toast } from "../../python";
 import { server, globalState } from "../pythonRoot";
 import { booleanStoreRead, stringStoreRead } from "./storeUtils";
+import { t } from "../../i18n";
 
 export function enableServer() {
   return server!.callPluginMethod("enable_server", {});
@@ -9,7 +10,7 @@ export function enableServer() {
 export async function getServerState() {
   const deckyRes = await server!.callPluginMethod<{}, boolean>("get_server_state", {});
   if (!deckyRes.success) {
-    toast("Error fetching server state", deckyRes.result);
+    toast(t("toast.serverStateError"), deckyRes.result);
     return false;
   }
   return deckyRes.result;
@@ -18,7 +19,7 @@ export async function getServerState() {
 export async function getWatchState() {
   const deckyRes = await server!.callPluginMethod<{}, boolean>("get_watch_state", {});
   if (!deckyRes.success) {
-    toast("Error fetching watch state", deckyRes.result);
+    toast(t("toast.watchStateError"), deckyRes.result);
     return false;
   }
   return deckyRes.result;

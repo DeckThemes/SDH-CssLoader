@@ -3,6 +3,7 @@ import { CssLoaderState } from "./state";
 import { toast, storeWrite, downloadThemeFromUrl, reloadBackend } from "./python";
 import { ThemeQueryRequest } from "./apiTypes";
 import { generateParamStr } from "./logic";
+import { t } from "./i18n";
 
 var server: ServerAPI | undefined = undefined;
 var globalState: CssLoaderState | undefined = undefined;
@@ -61,18 +62,18 @@ export async function logInWithShortToken(
           genericGET(`/auth/me`, true, data.token).then((meData) => {
             if (meData?.username) {
               setGlobalState("apiMeData", meData);
-              toast("Logged In!", `Logged in as ${meData.username}`);
+              toast(t("toast.loggedInTitle"), t("toast.loggedInBody", { username: meData.username }));
             }
           });
         } else {
-          toast("Error Authenticating", JSON.stringify(data));
+          toast(t("toast.authErrorTitle"), JSON.stringify(data));
         }
       })
       .catch((err) => {
         console.error(`Error authenticating from short token.`, err);
       });
   } else {
-    toast("Invalid Token", "Token must be 12 characters long.");
+    toast(t("toast.invalidTokenTitle"), t("toast.invalidTokenBody"));
   }
 }
 
@@ -179,7 +180,7 @@ export async function genericGET(
       if (token) {
         return doTheFetching(token);
       } else {
-        toast("Error Refreshing Token!", "");
+        toast(t("toast.refreshTokenError"), "");
         return;
       }
     });
